@@ -1,0 +1,279 @@
+<title>Rolle — Build Status</title>
+<style>
+  :root {
+    --purple: #601bfc;
+    --purple-deep: #3d0ea8;
+    --purple-soft: #efe9ff;
+    --ink: #1c1633;
+    --ink-2: #4a4463;
+    --muted: #8a84a3;
+    --canvas: #f6f5fb;
+    --card: #ffffff;
+    --line: #e9e6f2;
+    --green: #01b574;
+    --green-soft: #e2f6ef;
+    --amber: #e08a00;
+    --amber-soft: #fdf0d8;
+    --later: #9a95ad;
+    --later-soft: #eeecf4;
+    --later-soft: #edeaf2;
+  }
+
+  * { box-sizing: border-box; }
+
+  .wrap {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 80% at 100% -10%, #ede7ff 0%, rgba(237,231,255,0) 55%),
+      var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    padding: clamp(20px, 5vw, 56px) clamp(16px, 5vw, 40px) 72px;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; }
+
+  /* ---- Header ---- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--purple);
+    background: var(--purple-soft);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin: 18px 0 14px; font-weight: 800;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: clamp(16px, 2.4vw, 18px);
+    color: var(--ink-2); max-width: 60ch; margin: 0;
+  }
+  .lede b { color: var(--ink); font-weight: 700; }
+
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 10px;
+    margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted); font-weight: 600;
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta span + span::before { content: ""; }
+
+  /* ---- Summary tiles ---- */
+  .tiles {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin: 34px 0 8px;
+  }
+  .tile {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px 16px 15px;
+  }
+  .tile .k { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .tile .l { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; font-weight: 600; line-height: 1.3; }
+  .tile .g { color: var(--green); }
+
+  /* ---- Section heads ---- */
+  .section { margin-top: 44px; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 4px;
+  }
+  .section-head h2 {
+    font-size: 13px; font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; margin: 0;
+  }
+  .section-head.done h2 { color: var(--green); }
+  .section-head.left h2 { color: var(--purple); }
+  .section-sub { color: var(--muted); font-size: 13px; margin: 2px 0 20px; font-weight: 500; }
+
+  /* ---- Group card ---- */
+  .group {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 6px 20px; margin-bottom: 14px;
+  }
+  .group-title {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 16px 0 14px;
+    font-weight: 700; font-size: 15.5px;
+  }
+  .group-title .t { display: flex; align-items: center; gap: 10px; }
+
+  .chip {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .chip.done { color: var(--green); background: var(--green-soft); }
+  .chip.golive { color: var(--purple); background: var(--purple-soft); }
+  .chip.you { color: var(--amber); background: var(--amber-soft); }
+  .chip.next { color: var(--purple-deep); background: var(--purple-soft); }
+  .chip.later { color: var(--later); background: var(--later-soft); }
+
+  ul.items { list-style: none; margin: 0; padding: 0 0 12px; }
+  ul.items li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 11px 0; border-top: 1px solid var(--line);
+    font-size: 14.5px; color: var(--ink-2);
+  }
+  ul.items li b { color: var(--ink); font-weight: 700; }
+
+  .mark { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; }
+  .mark svg { width: 100%; height: 100%; display: block; }
+
+  .sub { color: var(--muted); font-size: 13.5px; }
+
+  /* ---- Callout ---- */
+  .callout {
+    background: linear-gradient(180deg, #f4efff 0%, #efe8ff 100%);
+    border: 1px solid #ddd0ff; border-radius: 18px;
+    padding: 20px 22px; margin: 8px 0 4px;
+  }
+  .callout h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--purple-deep); }
+  .callout p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .callout p b { color: var(--ink); }
+
+  footer {
+    margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+  }
+
+  @media (max-width: 560px) {
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile:last-child { grid-column: 1 / -1; }
+    .group { padding: 4px 16px; }
+    .group-title { flex-wrap: wrap; }
+  }
+</style>
+
+<div class="wrap">
+  <div class="container">
+
+    <header>
+      <span class="eyebrow"><span class="dot"></span>Live on TestFlight</span>
+      <h1>Rolle — where we are, and what's left</h1>
+      <p class="lede">The full app is built and running on real infrastructure. <b>Card, Apple&nbsp;Pay and bank connection are all fully wired up</b> — running in test mode today, one switch away from live. What remains is going to production, submitting to the stores, the Android version, a few design calls, and the phased money-movement roadmap.</p>
+      <div class="meta">
+        <span>iOS · TestFlight build 74</span> ·
+        <span>Every screen built</span> ·
+        <span>Real Supabase database</span> ·
+        <span>Last updated 7 July 2026</span>
+      </div>
+    </header>
+
+    <div class="tiles">
+      <div class="tile"><div class="k g">100%</div><div class="l">Screens built &amp; navigable</div></div>
+      <div class="tile"><div class="k">Test mode</div><div class="l">Payments &amp; bank connection built — one switch from live</div></div>
+      <div class="tile"><div class="k">iOS</div><div class="l">Live on TestFlight · Android next</div></div>
+    </div>
+
+    <!-- ================= DONE ================= -->
+    <section class="section">
+      <div class="section-head done">
+        <h2>Done &amp; shipped</h2>
+      </div>
+      <p class="section-sub">In the current TestFlight build, working on a real device.</p>
+
+      <div class="group">
+        <div class="group-title"><span class="t">The app itself</span><span class="chip done">Done</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Every screen</b> built, navigable, and wired to a real live database — not mock data.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>All of your design feedback</b> implemented — PIN screen, Home, Bills, House, Profile, Smart Payments, Connect Bank and Payment Level batches.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Sign-up, login, PIN and Face ID, invites, bill splitting, contributions and the house activity feed all working end to end.</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Payments &amp; bank connection</span><span class="chip golive">Built · test mode</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Card &amp; Apple&nbsp;Pay fully built.</b> The real Stripe payment flow works on device. It's on Stripe <b>test keys</b> for now, so no real money moves yet — going live is a key swap, not new work.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Bank connection fully built.</b> Connecting a bank runs the genuine Open Banking flow (TrueLayer) and reads live balances. In test (sandbox) mode, one switch from production.</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Trust &amp; safety</span><span class="chip done">Done</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Delete-my-account</b> built in — an App Store and GDPR requirement, often missed, already handled.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>In-app <b>Privacy Policy and Terms</b> with real content.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#01b574"/><path d="M6 10.2l2.6 2.6L14.2 7" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Security hardening — encrypted bank tokens, database access locked down per household, PIN lockout after repeated wrong attempts.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= LEFT ================= -->
+    <section class="section">
+      <div class="section-head left">
+        <h2>What's left</h2>
+      </div>
+      <p class="section-sub">Grouped by what it needs — a config switch, a decision from you, or a build phase.</p>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Getting it public</span><span class="chip golive">Config, mostly</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#efe9ff" stroke="#601bfc" stroke-width="1.4"/><circle cx="10" cy="10" r="3.4" fill="#601bfc"/></svg></span><span><b>Flip payments to production</b> — swap Stripe and the bank connection from test keys to live ones.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#efe9ff" stroke="#601bfc" stroke-width="1.4"/><circle cx="10" cy="10" r="3.4" fill="#601bfc"/></svg></span><span><b>Turn on real emails</b> — connect the email sender so invites and password resets actually send.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#efe9ff" stroke="#601bfc" stroke-width="1.4"/><circle cx="10" cy="10" r="3.4" fill="#601bfc"/></svg></span><span><b>Website + domain</b> — get <span class="sub">rolle.app</span> live and pointed. <span class="sub">(Worth pinning down scope — simple landing page or fuller site?)</span></span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#efe9ff" stroke="#601bfc" stroke-width="1.4"/><circle cx="10" cy="10" r="3.4" fill="#601bfc"/></svg></span><span>Final signed build tested on a real device (Face&nbsp;ID needs one).</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#efe9ff" stroke="#601bfc" stroke-width="1.4"/><circle cx="10" cy="10" r="3.4" fill="#601bfc"/></svg></span><span><b>Submit to the App Store.</b> It's on TestFlight now (invite-only); a public release needs the store listing (screenshots, description), privacy labels, a live privacy-policy link, and Apple's review — finance apps get extra scrutiny, so we give reviewers a demo login.</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Android version</span><span class="chip next">New platform</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#601bfc" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></span><span><b>Not a rebuild.</b> The app was built cross-platform from day one, and the Android settings are already in place — so this is a build-and-test job on the same codebase, not a second app.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#601bfc" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></span><span>Generate and sign the Android app, then test every native flow on Android devices — payments, Open Banking, fingerprint/face unlock, notifications.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#601bfc" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></span><span>Google Play Console account + store listing, then submit for review.</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Needs your call</span><span class="chip you">Waiting on you</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fdf0d8" stroke="#e08a00" stroke-width="1.4"/><path d="M10 5.6v5.2M10 13.6v.2" stroke="#e08a00" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>House "actions needed" list</b> — how the detailed actions view should look on the House page.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fdf0d8" stroke="#e08a00" stroke-width="1.4"/><path d="M10 5.6v5.2M10 13.6v.2" stroke="#e08a00" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>Supplier &amp; bank icons</b> — how logos are handled on bills and the connect-bank screen.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fdf0d8" stroke="#e08a00" stroke-width="1.4"/><path d="M10 5.6v5.2M10 13.6v.2" stroke="#e08a00" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>Payments model v2</b> — general payments, central distribution, and paying on a housemate's behalf.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fdf0d8" stroke="#e08a00" stroke-width="1.4"/><path d="M10 5.6v5.2M10 13.6v.2" stroke="#e08a00" stroke-width="1.9" stroke-linecap="round"/></svg></span><span>Smaller confirms — section-title size, avatar-stack styling, the "Peckham Flat" label question.</span></li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <h3>The big picture on money movement</h3>
+        <p><b>Every payment flow is fully built — but it all runs in test mode today, so no real money has moved yet.</b> Going live is a config switch, not new engineering. After that, the remaining build is the <b>free</b> bank-to-bank route and automatic recurring payments, so the recommended option avoids the card processing fee.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Phase 1 — Real money movement</span><span class="chip next">Part-built · next</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#efe9ff" stroke="#601bfc" stroke-width="1.4"/><circle cx="10" cy="10" r="3.4" fill="#601bfc"/></svg></span><span><b>Go live on bank connection</b> — flip Open Banking from test to production.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#601bfc" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></span><span><b>Free bank transfers</b> — real bank-to-bank payments, so the recommended route avoids card fees.</span></li>
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#601bfc" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></span><span><b>Automatic Smart Payments</b> — set up once, contributions pull automatically through the month.</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Phase 2 — The House Account (Escrow)</span><span class="chip later">Later</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#edeaf2" stroke="#c8c3d6" stroke-width="1.2"/></svg></span><span>A regulated account that holds household funds until bills are due — via a licensed partner, with Rolle as an authorised agent (avoids full FCA authorisation).</span></li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-title"><span class="t">Phase 3 — Rolle Covers (credit)</span><span class="chip later">Future · legal-gated</span></div>
+        <ul class="items">
+          <li><span class="mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#edeaf2" stroke="#c8c3d6" stroke-width="1.2"/></svg></span><span>The credit tier (the Payl8r / underwriter conversation). Builds nothing today — it rides on the payment rails above, and needs legal groundwork first (FCA status, promotion approval, data-sharing agreements).</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Net: the app is further along than a simple "prototype" — every payment flow is built and working, just in test mode for now. What's left is switching to production, submitting to the stores, the Android version, a few design decisions from you, and a money-movement roadmap whose first phase is already part-built.
+    </footer>
+
+  </div>
+</div>
